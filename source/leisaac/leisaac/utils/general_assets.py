@@ -54,9 +54,10 @@ def get_prim_pos_rot(prim):
     matrix = xformable.ComputeLocalToWorldTransform(Usd.TimeCode.Default())
     if matrix.Orthonormalize(issueWarning=True):
         rot = matrix.ExtractRotationQuat()
-        rot_list = [rot.GetReal(), rot.GetImaginary()[0], rot.GetImaginary()[1], rot.GetImaginary()[2]]
+        # USD GfQuat is real-first (WXYZ); Isaac Lab 3.0 init_state.rot is XYZW, so assemble imaginary-first.
+        rot_list = [rot.GetImaginary()[0], rot.GetImaginary()[1], rot.GetImaginary()[2], rot.GetReal()]  # xyzw
     else:
-        rot_list = [1, 0, 0, 0]
+        rot_list = [0, 0, 0, 1]  # xyzw identity (was wxyz [1,0,0,0])
     pos = matrix.ExtractTranslation()
     pos_list = list(pos)
 

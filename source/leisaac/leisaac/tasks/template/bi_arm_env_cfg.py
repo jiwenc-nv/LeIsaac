@@ -40,8 +40,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
     left_wrist: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Left_Robot/gripper/left_wrist_camera",
         offset=TiledCameraCfg.OffsetCfg(
-            pos=(-0.001, 0.1, -0.04), rot=(-0.404379, -0.912179, -0.0451242, 0.0486914), convention="ros"
-        ),  # wxyz
+            pos=(-0.001, 0.1, -0.04), rot=(-0.912179, -0.0451242, 0.0486914, -0.404379), convention="ros"
+        ),  # xyzw (was wxyz (-0.404379,-0.912179,-0.0451242,0.0486914))
         data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=36.5,
@@ -58,8 +58,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
     right_wrist: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Right_Robot/gripper/right_wrist_camera",
         offset=TiledCameraCfg.OffsetCfg(
-            pos=(-0.001, 0.1, -0.04), rot=(-0.404379, -0.912179, -0.0451242, 0.0486914), convention="ros"
-        ),  # wxyz
+            pos=(-0.001, 0.1, -0.04), rot=(-0.912179, -0.0451242, 0.0486914, -0.404379), convention="ros"
+        ),  # xyzw (was wxyz (-0.404379,-0.912179,-0.0451242,0.0486914))
         data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=36.5,
@@ -76,8 +76,8 @@ class BiArmTaskSceneCfg(InteractiveSceneCfg):
     top: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Right_Robot/base/top_camera",
         offset=TiledCameraCfg.OffsetCfg(
-            pos=(0.225, -0.5, 0.6), rot=(0.1650476, -0.9862856, 0.0, 0.0), convention="ros"
-        ),  # wxyz
+            pos=(0.225, -0.5, 0.6), rot=(-0.9862856, 0.0, 0.0, 0.1650476), convention="ros"
+        ),  # xyzw (was wxyz (0.1650476,-0.9862856,0,0))
         data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=28.7,
