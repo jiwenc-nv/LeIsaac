@@ -63,7 +63,13 @@ def randomize_particle_object_uniform(
     ``(min, max)``. If the dictionary does not contain a key, the position or rotation is set to zero for that axis.
     """
     particle_object = env.scene.particle_objects[asset_cfg.name]
-    ori_world_pos, ori_world_quat = particle_object.get_world_poses()
+    # The cloth wrapper speaks the Isaac Sim *core* quaternion convention (WXYZ), which is
+    # unaffected by the Lab 2.x->3.0 flip. Lab math utils (quat_from_euler_xyz / quat_mul),
+    # however, are XYZW in Lab 3.0. So we must bridge at this boundary: convert the cloth's
+    # WXYZ orientation into XYZW, compose the delta in XYZW, then convert back to WXYZ before
+    # handing it to the core set_world_poses (which also expects WXYZ).
+    ori_world_pos, ori_world_quat_wxyz = particle_object.get_world_poses()  # core WXYZ
+    ori_world_quat = math_utils.convert_quat(ori_world_quat_wxyz, to="xyzw")
 
     range_list = [pose_range.get(key, (0.0, 0.0)) for key in ["x", "y", "z", "roll", "pitch", "yaw"]]
     ranges = torch.tensor(range_list, device=env.device)
@@ -71,7 +77,8 @@ def randomize_particle_object_uniform(
 
     positions = ori_world_pos + rand_samples[:, 0:3]
     orientations_delta = math_utils.quat_from_euler_xyz(rand_samples[:, 3], rand_samples[:, 4], rand_samples[:, 5])
-    orientations = math_utils.quat_mul(ori_world_quat, orientations_delta)
+    orientations_xyzw = math_utils.quat_mul(ori_world_quat, orientations_delta)  # Lab math, XYZW
+    orientations = math_utils.convert_quat(orientations_xyzw, to="wxyz")  # back to core WXYZ
 
     particle_object.set_world_poses(positions, orientations)
 
@@ -102,7 +109,8 @@ def disable_rigid_body_gravity(
         body_ids = asset_cfg.body_ids if isinstance(asset_cfg.body_ids, list) else [asset_cfg.body_ids]
 
     # Get link paths from the first environment (they follow the same pattern for all environments)
-    link_paths = asset.root_physx_view.link_paths[0]
+    # lab3: renamed root_physx_view -> root_view (link_paths semantics identical)
+    link_paths = asset.root_view.link_paths[0]
 
     # Disable gravity for each specified body
     for body_id in body_ids:

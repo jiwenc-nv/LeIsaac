@@ -23,7 +23,12 @@ SO101_FOLLOWER_CFG = ArticulationCfg(
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         pos=(2.2, -0.61, 0.89),
-        rot=(0.0, 0.0, 0.0, 1.0),
+        # TODO(lab3): the pre-migration value (0,0,0,1) WXYZ is a 180° rotation about Z, not
+        # identity — so this reorder faithfully preserves a 180° spawn yaw. Acceptance check on
+        # Sim 6.0: spawn the SO-101 and read back its world orientation; if the +X gripper axis
+        # points along world -X (180° yaw) the value was intended, if along +X the original
+        # literal was a latent identity typo and this should become (0,0,0,1) XYZW identity.
+        rot=(0.0, 0.0, 1.0, 0.0),  # xyzw (was wxyz (0,0,0,1) = 180° about Z)
         joint_pos={
             "shoulder_pan": 0.0,
             "shoulder_lift": 0.0,
@@ -97,7 +102,7 @@ LEKIWI_CFG = ArticulationCfg(
     ),
     init_state=ArticulationCfg.InitialStateCfg(
         pos=(0.0, 0.0, 0.0),
-        rot=(1.0, 0.0, 0.0, 0.0),
+        rot=(0.0, 0.0, 0.0, 1.0),  # xyzw (was wxyz (1,0,0,0) identity) — identity, no behavior change (no TODO needed)
         joint_pos={
             "shoulder_pan": 0.0,
             "shoulder_lift": 0.0,

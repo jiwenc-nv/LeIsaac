@@ -45,7 +45,9 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
             FrameTransformerCfg.FrameCfg(
                 prim_path="{ENV_REGEX_NS}/Robot/jaw",
                 name="jaw",
-                offset=OffsetCfg(pos=(0.02, 0.052, -0.06), rot=(0.96593, 0.25882, 0.0, 0.0)),
+                offset=OffsetCfg(
+                    pos=(0.02, 0.052, -0.06), rot=(0.25882, 0.0, 0.0, 0.96593)
+                ),  # xyzw (was wxyz (0.96593,0.25882,0,0))
             ),  # set offset for obj detection
         ],
     )
@@ -53,8 +55,8 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
     wrist: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Robot/gripper/wrist_camera",
         offset=TiledCameraCfg.OffsetCfg(
-            pos=(-0.001, 0.1, -0.04), rot=(0.91218, -0.40438, 0.04869, 0.04512), convention="opengl"
-        ),  # wxyz
+            pos=(-0.001, 0.1, -0.04), rot=(-0.40438, 0.04869, 0.04512, 0.91218), convention="opengl"
+        ),  # xyzw (was wxyz (0.91218,-0.40438,0.04869,0.04512))
         data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=36.5,
@@ -71,8 +73,8 @@ class LeKiwiTaskSceneCfg(InteractiveSceneCfg):
     front: TiledCameraCfg = TiledCameraCfg(
         prim_path="{ENV_REGEX_NS}/Robot/base/front_camera",
         offset=TiledCameraCfg.OffsetCfg(
-            pos=(0.0, 0.13, 0.025), rot=(0.64279, 0.76604, 0.0, 0.0), convention="opengl"
-        ),  # wxyz
+            pos=(0.0, 0.13, 0.025), rot=(0.76604, 0.0, 0.0, 0.64279), convention="opengl"
+        ),  # xyzw (was wxyz (0.64279,0.76604,0,0))
         data_types=["rgb"],
         spawn=sim_utils.PinholeCameraCfg(
             focal_length=36.5,

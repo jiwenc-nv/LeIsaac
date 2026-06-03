@@ -81,7 +81,7 @@ class ClothObject:
     def get_world_poses(self):
         pos_w_list, quat_w_list = [], []
         for cloth_object in self.cloth_objects:
-            pos_w, quat_w = cloth_object.get_world_pose()  # xyz, wxyz
+            pos_w, quat_w = cloth_object.get_world_pose()  # xyz, wxyz (Isaac Sim core convention — NOT Lab xyzw)
             pos_w_list.append(pos_w)
             quat_w_list.append(quat_w)
         return torch.stack(pos_w_list), torch.stack(quat_w_list)
